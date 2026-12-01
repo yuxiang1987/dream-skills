@@ -219,7 +219,7 @@ export function convert(input, { theme = 'blue-journal', vault, fontSize = 15, l
       if (!match) throw new Error('自定义 SVG 片头内容无效，需包含完整的 <svg>...</svg>');
       const svgMarkup = match[0];
       if (!html.includes('<svg ')) {
-        const introFrameStyle = 'margin:0 0 24px;padding:8px 10px;background-color:#ffffff;border:1.5px solid #7ec8ff;border-radius:12px;box-sizing:border-box;box-shadow:0 4px 14px rgba(70,183,255,0.10);text-align:center;';
+        const introFrameStyle = 'margin:0 0 24px;padding:8px 10px;background-color:#ffffff;border:1.5px solid #7ec8ff;border-radius:0;box-sizing:border-box;box-shadow:0 4px 14px rgba(70,183,255,0.10);text-align:center;';
         const opening = `<section style="${introFrameStyle}">${svgMarkup}</section>`;
         html = html.replace(/^<section\b[^>]*>/, tag => tag + opening);
       }
