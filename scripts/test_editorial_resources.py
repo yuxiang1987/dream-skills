@@ -42,6 +42,24 @@ class EditorialResourcesTest(unittest.TestCase):
                 with self.subTest(index=index, skill=name):
                     self.assertIn(f"]({name}/SKILL.md)", content)
 
+    def test_prepublish_distribution_gates_present(self):
+        checks = {
+            "gzh-topic-planning/SKILL.md": ("撞车窗口", "纯模型能力秀与加热撬动预警"),
+            "gzh-topic-planning/tests/editorial-cases.md": ("撞车", "加热难撬动自然流"),
+            "wechat-article-writing/SKILL.md": ("时效词", "撞车高峰"),
+            "wechat-article-writing/references/title-design.md": ("时效词与悬念保质期", "利益锚点"),
+            "wechat-article-writing/tests/editorial-cases.md": ("首发测试", "失真时效词"),
+            "gzh-webchat-cover/SKILL.md": ("脱离标题可识别", "1:1 居中缩略图不切字"),
+            "gzh-webchat-cover/tests/cover-cases.md": ("脱离标题", "crop_preview.py"),
+            "gzh-final-check/SKILL.md": ("发布与分发风险体检", "发前分发风险预警"),
+            "gzh-final-check/tests/review-cases.md": ("发前分发风险预警", "深夜冷启动"),
+        }
+        for rel_path, keywords in checks.items():
+            text = (ROOT / rel_path).read_text(encoding="utf-8")
+            for kw in keywords:
+                with self.subTest(file=rel_path, keyword=kw):
+                    self.assertIn(kw, text)
+
 
 
 if __name__ == "__main__":
