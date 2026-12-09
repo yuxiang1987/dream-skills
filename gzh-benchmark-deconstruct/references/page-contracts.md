@@ -7,7 +7,7 @@
 
 媒体边界随实际材料走：看过就写看过哪些，没看就写未看，不强制写"图片、动图和视频未核看"。
 
-## 一、source 拆解页（`wiki/sources/`）
+## 一、source 拆解页（`archive/wiki/sources/`）
 
 frontmatter：
 
@@ -27,7 +27,7 @@ updated: 2026-10-23
 
 必含要点：实际阅读范围（文字／图片／视频各看到什么）、哪些数据属作者报告或官方主张未独立核实、来源路径、原文署名时间、原文直链（没有就写未记录）、待测方向。媒体全未看时如实写"图片、动图和视频未核看"。
 
-## 二、作者写法页（`wiki/topics/<作者>文章写法拆解.md`）
+## 二、作者写法页（`archive/wiki/topics/<作者>文章写法拆解.md`）
 
 frontmatter 的 `sources` 由脚本按本批原文自动填写，正文由人工写，建议结构：
 
@@ -40,7 +40,7 @@ frontmatter 的 `sources` 由脚本按本批原文自动填写，正文由人工
 
 每篇拆解页都要被作者页链接，脚本会检查。
 
-## 三、对比页（`wiki/comparisons/`）
+## 三、对比页（`archive/wiki/comparisons/`）
 
 frontmatter：`type: comparison`，`sources` 写本批全部原文。
 
@@ -61,16 +61,16 @@ frontmatter：`type: comparison`，`sources` 写本批全部原文。
 ]
 ```
 
-`file` 必须是已存在的维度页（`wiki/topics/` 下）。`body` 的第一行会作为去重标记，重复追加会被脚本拒绝。
+`file` 必须是已存在的维度页（`archive/wiki/topics/` 下）。`body` 的第一行会作为去重标记，重复追加会被脚本拒绝。
 
 常用维度页：文章标题库、文章写法库、观点与表达库、选题问题库、AI写作案例库、证据与边界库。
 
 ## 索引与日志
 
-- `wiki/index.md`：脚本更新「最近更新」「知识页：N 页」「原始资料：N 篇」，并在「## 概念」之前插入本批小节，列出作者页与每篇拆解页。
-- `wiki/log.md`：脚本追加 `## [YYYY-MM-DD] benchmark-analysis | <批次标题>` 条目，写清作者、篇数、产出页数与未核看范围。
+- `archive/wiki/index.md`：脚本更新「最近更新」「知识页：N 页」「原始资料：N 篇」，并在「## 概念」之前插入本批小节，列出作者页与每篇拆解页。
+- `archive/wiki/log.md`：脚本追加 `## [YYYY-MM-DD] benchmark-analysis | <批次标题>` 条目，写清作者、篇数、产出页数与未核看范围。
 
-## 五、案例卡（`wiki/topics/AI写作案例库.md` 增量）
+## 五、案例卡（`archive/wiki/topics/AI写作案例库.md` 增量）
 
 带实测案例的文章，除 source 页外补一张案例卡，记**测试设计**而不是复述过程：
 

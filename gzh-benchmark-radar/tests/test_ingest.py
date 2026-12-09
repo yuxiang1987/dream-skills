@@ -54,8 +54,8 @@ class RadarTest(unittest.TestCase):
         folder.mkdir(parents=True)
         (folder / "a.md").write_text(RAW_ONE, encoding="utf-8")
         (folder / "b.md").write_text(RAW_TWO, encoding="utf-8")
-        (self.root / "wiki" / "sources").mkdir(parents=True)
-        (self.root / "wiki" / "sources" / "甲拆解.md").write_text(SOURCE_PAGE, encoding="utf-8")
+        (self.root / "archive" / "wiki" / "sources").mkdir(parents=True)
+        (self.root / "archive" / "wiki" / "sources" / "甲拆解.md").write_text(SOURCE_PAGE, encoding="utf-8")
         self.accounts = self.root / "accounts.json"
         self.accounts.write_text(json.dumps(ACCOUNTS, ensure_ascii=False), encoding="utf-8")
         self.batch = self.root / "output" / "batch"

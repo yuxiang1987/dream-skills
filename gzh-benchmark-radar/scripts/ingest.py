@@ -132,9 +132,12 @@ def index_raw(root):
 
 
 def index_sources(root):
-    """知识页引用索引：raw 路径 -> 引用它的 source 页列表。"""
+    """拆解页引用索引：raw 路径 -> 引用它的 source 页列表。优先读档案 archive/wiki/sources，兼容旧布局 wiki/sources。"""
     refs = {}
-    for path in (Path(root) / "wiki" / "sources").glob("*.md"):
+    paths = []
+    for folder in (Path(root) / "archive" / "wiki" / "sources", Path(root) / "wiki" / "sources"):
+        paths.extend(folder.glob("*.md"))
+    for path in paths:
         front = parse_frontmatter(path.read_text(encoding="utf-8-sig", errors="replace"))
         if not front:
             continue

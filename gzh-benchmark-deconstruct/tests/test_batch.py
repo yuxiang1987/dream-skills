@@ -63,12 +63,12 @@ class BatchScriptTest(unittest.TestCase):
         self.root = Path(self.temp.name) / "kb"
         (self.root / "raw" / "article" / "示例作者").mkdir(parents=True)
         (self.root / "raw" / "article" / "示例作者" / "示例文章.md").write_text(RAW_SAMPLE, encoding="utf-8")
-        (self.root / "wiki" / "sources").mkdir(parents=True)
-        (self.root / "wiki" / "topics").mkdir(parents=True)
-        (self.root / "wiki" / "comparisons").mkdir(parents=True)
-        (self.root / "wiki" / "index.md").write_text(INDEX_TEMPLATE, encoding="utf-8")
-        (self.root / "wiki" / "log.md").write_text("# 操作日志\n", encoding="utf-8")
-        (self.root / "wiki" / "topics" / "文章写法库.md").write_text(DIMENSION_PAGE, encoding="utf-8")
+        (self.root / "archive" / "wiki" / "sources").mkdir(parents=True)
+        (self.root / "archive" / "wiki" / "topics").mkdir(parents=True)
+        (self.root / "archive" / "wiki" / "comparisons").mkdir(parents=True)
+        (self.root / "archive" / "wiki" / "index.md").write_text(INDEX_TEMPLATE, encoding="utf-8")
+        (self.root / "archive" / "wiki" / "log.md").write_text("# 操作日志\n", encoding="utf-8")
+        (self.root / "archive" / "wiki" / "topics" / "文章写法库.md").write_text(DIMENSION_PAGE, encoding="utf-8")
         self.batch = self.root / "output" / "ai-wechat-methodology" / "demo-batch"
 
     def tearDown(self):
@@ -94,7 +94,7 @@ class BatchScriptTest(unittest.TestCase):
         article = manifest["articles"][0]
         article.update({
             "title": "示例文章拆解",
-            "source_page": "wiki/sources/示例文章拆解.md",
+            "source_page": "archive/wiki/sources/示例文章拆解.md",
             "question": "示例文章回答了什么问题？",
             "primary_type": "实操测评",
             "primary_product": "示例产品",
@@ -152,13 +152,13 @@ class BatchScriptTest(unittest.TestCase):
         self.init_batch()
         self.fill_batch()
         self.run_script("build", "--batch", str(self.batch))
-        page = (self.root / "wiki" / "sources" / "示例文章拆解.md").read_text(encoding="utf-8")
+        page = (self.root / "archive" / "wiki" / "sources" / "示例文章拆解.md").read_text(encoding="utf-8")
         self.assertIn("第一句可作为锚点", page)
         self.assertIn("待实操", page)
-        index = (self.root / "wiki" / "index.md").read_text(encoding="utf-8")
+        index = (self.root / "archive" / "wiki" / "index.md").read_text(encoding="utf-8")
         self.assertIn("[[sources/示例文章拆解]]", index)
         self.assertIn("知识页：", index)
-        dimension = (self.root / "wiki" / "topics" / "文章写法库.md").read_text(encoding="utf-8")
+        dimension = (self.root / "archive" / "wiki" / "topics" / "文章写法库.md").read_text(encoding="utf-8")
         self.assertIn("## 示例批次：写法增量", dimension)
         self.run_script("check", "--batch", str(self.batch))
 

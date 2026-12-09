@@ -24,6 +24,9 @@ import re
 import sys
 from pathlib import Path
 
+# 拆解页写入档案目录：平时不读，只在用户点名深拆时写入。
+WIKI = "archive/wiki"
+
 for _stream in (sys.stdout, sys.stderr):
     try:
         _stream.reconfigure(encoding="utf-8", errors="replace")
@@ -106,7 +109,7 @@ def cmd_init(args) -> int:
         name, prefix = parse_author_spec(spec)
         prefix = prefix or f"A{index:02d}"
         authors.append({"name": name, "prefix": prefix,
-                        "topic_page": f"wiki/topics/{name}文章写法拆解.md"})
+                        "topic_page": f"{WIKI}/topics/{name}文章写法拆解.md"})
         folder = root / "raw" / "article" / name
         if not folder.is_dir():
             print(f"[错误] 找不到原文目录：{folder}")
@@ -132,7 +135,7 @@ def cmd_init(args) -> int:
                 "own_idea": "",
                 "published_at": published_at_of(text),
                 "original_url": source_url_of(text),
-                "source_page": f"wiki/sources/{stem}文章拆解.md",
+                "source_page": f"{WIKI}/sources/{stem}文章拆解.md",
                 "media_reviewed": False,
                 "product_retested": False,
                 "sponsor": None,
@@ -144,7 +147,7 @@ def cmd_init(args) -> int:
             "title": args.title or args.slug,
             "date": args.date,
             "index_title": args.index_title or f"{args.slug} 拆解",
-            "comparison_page": f"wiki/comparisons/{args.comparison}.md",
+            "comparison_page": f"{WIKI}/comparisons/{args.comparison}.md",
             "comparison_title": args.comparison,
         },
         "authors": authors,
@@ -243,12 +246,12 @@ def fill_topic_sources(text: str, raw_paths: list[str]) -> str:
 
 
 def update_index(root: Path, manifest: dict) -> None:
-    index_path = root / "wiki" / "index.md"
+    index_path = root / WIKI / "index.md"
     text = index_path.read_text(encoding="utf-8")
     batch = manifest["batch"]
     date = batch["date"]
     text = re.sub(r"最近更新：\d{4}-\d{2}-\d{2}", f"最近更新：{date}", text)
-    page_count = sum(p.name not in ("index.md", "log.md") for p in (root / "wiki").rglob("*.md"))
+    page_count = sum(p.name not in ("index.md", "log.md") for p in (root / WIKI).rglob("*.md"))
     raw_count = len(list((root / "raw").rglob("*.md")))
     text = re.sub(r"知识页：\d+ 页", f"知识页：{page_count} 页", text)
     text = re.sub(r"原始资料：\d+ 篇", f"原始资料：{raw_count} 篇", text)
@@ -276,7 +279,7 @@ def update_index(root: Path, manifest: dict) -> None:
 
 def append_dimensions(root: Path, dimensions: list[dict]) -> None:
     for item in dimensions:
-        path = root / "wiki" / "topics" / f"{item['file']}.md"
+        path = root / WIKI / "topics" / f"{item['file']}.md"
         text = path.read_text(encoding="utf-8")
         front, body = parse_frontmatter(text)
         marker = item["body"].splitlines()[0]
@@ -287,7 +290,7 @@ def append_dimensions(root: Path, dimensions: list[dict]) -> None:
 
 
 def append_log(root: Path, manifest: dict) -> None:
-    log_path = root / "wiki" / "log.md"
+    log_path = root / WIKI / "log.md"
     batch = manifest["batch"]
     authors = "、".join(a["name"] for a in manifest["authors"])
     marker = f"## [{batch['date']}] benchmark-analysis | {batch['title']}"
@@ -419,7 +422,7 @@ def cmd_check(args) -> int:
             if anchor not in page:
                 errors.append(f"{article['id']} 锚点不在拆解页：{anchor[:20]}")
 
-    index = (root / "wiki" / "index.md").read_text(encoding="utf-8")
+    index = (root / WIKI / "index.md").read_text(encoding="utf-8")
     for article in articles:
         link = f"[[sources/{Path(article['source_page']).stem}]]"
         if link not in index:
@@ -450,7 +453,7 @@ def cmd_check(args) -> int:
             if f"[[topics/{author['name']}文章写法拆解]]" not in comparison_text:
                 errors.append(f"对比页缺少作者页：{author['name']}")
 
-    page_count = sum(p.name not in ("index.md", "log.md") for p in (root / "wiki").rglob("*.md"))
+    page_count = sum(p.name not in ("index.md", "log.md") for p in (root / WIKI).rglob("*.md"))
     raw_count = len(list((root / "raw").rglob("*.md")))
     if f"知识页：{page_count} 页" not in index:
         errors.append(f"索引知识页计数与实际不符，应为 {page_count}")
@@ -458,7 +461,7 @@ def cmd_check(args) -> int:
         errors.append(f"索引原始资料计数与实际不符，应为 {raw_count}")
 
     titles: dict[str, list[str]] = {}
-    for path in (root / "wiki").rglob("*.md"):
+    for path in (root / WIKI).rglob("*.md"):
         front, _ = parse_frontmatter(path.read_text(encoding="utf-8"))
         title = front.get("title", "").strip()
         if title:
