@@ -83,7 +83,7 @@ test('Obsidian语法转换保护代码，HTML脚本不执行', () => {
   assert.match(preview('<p>正文</p>', '<测试>', []), /&lt;测试&gt;/);
 });
 
-test('列表及段落行内代码统一文本尺寸，正文关键英文添加淡蓝下划虚线且不加粗，围栏代码与URL保持原样', () => {
+test('列表及段落行内代码统一文本尺寸且无虚线边框，正文英文不加下划虚线且不自动加粗，围栏代码与URL保持原样', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wechat-inline-'));
   const input = path.join(dir, '文章.md');
   fs.writeFileSync(input, '- **Schema：工作规范。**本文写进 `AGENTS.md`。\n\n用 WorkBuddy 搭配 `huashu-design` 输出 `_design` 目录，可用 `[[笔记名]]`，安装到[官网](https://example.com/path)。\n\n```js\nconst WorkBuddy = 1;\n```');
@@ -92,10 +92,12 @@ test('列表及段落行内代码统一文本尺寸，正文关键英文添加�
   for (const term of ['AGENTS.md', 'huashu-design', '_design', '[[笔记名]]']) {
     const node = [...html.matchAll(/<code style="([^"]*)">([^<]*)<\/code>/g)].find(match => match[2] === term);
     assert.ok(node, term);
-    assert.match(node[1], /background-color:#e9f1f8;border:1\.5px dashed #517e9f;border-radius:2px;/);
+    assert.match(node[1], /background-color:#e9f1f8;border:none;border-radius:3px;/);
+    assert.doesNotMatch(node[1], /dashed/);
     assert.match(node[1], /line-height:inherit;vertical-align:baseline/);
   }
-  assert.match(html, /<span style="[^"]*border-bottom:1\.5px dashed #7ec8ff;[^"]*">WorkBuddy<\/span>/);
+  assert.doesNotMatch(html, /border-bottom:1\.5px dashed #7ec8ff/);
+  assert.match(html, /用 WorkBuddy 搭配/);
   assert.match(html, /安装到官网。/);
   assert.doesNotMatch(html, /<a\b|&<strong/);
   assert.match(html, /<section[^>]*font-size:15px;line-height:28.5px[^>]*>•&nbsp;Schema/);
