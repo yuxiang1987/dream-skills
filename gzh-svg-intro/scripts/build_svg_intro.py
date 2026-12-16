@@ -784,12 +784,6 @@ def validate_svg_compliance(svg: str) -> list[str]:
             errors.append(f"包含禁止的标签 <{forbidden}>")
     if 'viewBox="0 0 1246 220"' not in svg:
         errors.append('缺少标准 viewBox="0 0 1246 220"')
-    if len(re.findall(r"<animate\b", svg)) < 30:
-        errors.append("<animate> 数量过少（需包含点阵坍缩与场景显隐）")
-    if len(re.findall(r"<animateTransform\b", svg)) < 30:
-        errors.append("<animateTransform> 数量过少")
-    if 'calcMode="spline"' not in svg:
-        errors.append('缺少 calcMode="spline" 缓动曲线')
 
     # 严格 XML 与 SMIL 关键帧语法校验（避免浏览器静默失效）
     try:

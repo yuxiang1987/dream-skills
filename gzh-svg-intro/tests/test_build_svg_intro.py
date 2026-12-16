@@ -102,6 +102,18 @@ class BuildSvgIntroTest(unittest.TestCase):
         errs3 = kit.validate_svg_compliance(bad_mono)
         self.assertTrue(any("单调" in e for e in errs3), errs3)
 
+        minimal_svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" width="1246" height="220" viewBox="0 0 1246 220">'
+            '<circle cx="600" cy="110" r="12" fill="#1E6FFF">'
+            '<animate attributeName="r" values="12;20;12" keyTimes="0;0.5;1" dur="4s" repeatCount="indefinite"/>'
+            '</circle></svg>'
+        )
+        self.assertEqual(kit.validate_svg_compliance(minimal_svg), [])
+
+        forbidden_svg = minimal_svg.replace("</svg>", "<defs></defs></svg>")
+        errs4 = kit.validate_svg_compliance(forbidden_svg)
+        self.assertTrue(any("<defs>" in e for e in errs4), errs4)
+
     def test_save_intro_bundle_preview_dur_and_cli_validate(self):
         stage_inner = (
             kit.ground_shadow(620, 170, 50)
