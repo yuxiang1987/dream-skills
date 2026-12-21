@@ -68,8 +68,8 @@ test('晴蓝手记提示词采用蓝色像素风PROMPT卡片，普通代码窗�
   }
 });
 
-test('晴蓝手记保留内容和源文，编号分块，只有显式高亮铺浅蓝底', t => {
-  const source = '# 演示标题\n\n普通正文 **黑色粗体** 与 ==跨行也保留的浅蓝重点==。\n\n## 开始实操\n\n段落内容\n\n### 局部细节\n\n## 02 观察结果\n\n> 引用说明\n\n| 项目 | 结果 |\n| --- | --- |\n| 配色 | 蓝色 |\n\n```js\nconst value = 1;\n```';
+test('晴蓝手记保留内容和源文，编号分块，只有显式高亮使用晴蓝下划虚线', t => {
+  const source = '# 演示标题\n\n普通正文 **黑色粗体** 与 ==跨行也保留的晴蓝虚线重点==。\n\n## 开始实操\n\n段落内容\n\n### 局部细节\n\n## 02 观察结果\n\n> 引用说明\n\n| 项目 | 结果 |\n| --- | --- |\n| 配色 | 蓝色 |\n\n```js\nconst value = 1;\n```';
   const input = article(t, source);
   const { html, theme } = convert(input, { theme: '晴蓝手记' });
   assert.equal(theme, '晴蓝手记');
@@ -79,7 +79,8 @@ test('晴蓝手记保留内容和源文，编号分块，只有显式高亮铺�
   assert.match(html, />END<\/p><h2[^>]*>观察结果<\/h2>/);
   assert.equal((html.match(/aria-hidden="true"/g) || []).length, 2);
   assert.match(html, /<strong[^>]*color:#1a1a1a[^>]*>黑色粗体<\/strong>/);
-  assert.match(html, /<mark[^>]*background-color:#e8f7ff[^>]*font-size:inherit[^>]*>跨行也保留的浅蓝重点<\/mark>/);
+  assert.match(html, /<mark[^>]*background-color:transparent;[^>]*border-bottom:1\.5px dashed #46b7ff;padding-bottom:2px;[^>]*font-size:inherit[^>]*>跨行也保留的晴蓝虚线重点<\/mark>/);
+  assert.doesNotMatch(html, /#e8f7ff/);
   assert.match(html, /<p[^>]*font-size:15px;line-height:25.5px/);
   assert.match(html, /<blockquote/);
   assert.match(html, /<hr[^>]*height:2px;[^>]*background-image:radial-gradient\(50% 60% at 50% 50%,#208aff 0%,/);
@@ -105,21 +106,23 @@ test('别名一致、重复渲染重置编号、格式化标题与多级标题�
   }
 });
 
-test('最后一节自动标小号END，标题和章节顺序保留，高亮恢复浅蓝', t => {
+test('最后一节自动标小号END，标题和章节顺序保留，高亮改为晴蓝下划虚线', t => {
   const input = article(t, '## 第一节\n\n==重点==\n\n## 09 **收尾**\n\n### 补充细节');
   const source = fs.readFileSync(input, 'utf8');
-  const html = convert(input, { theme: '晴蓝手记' }).html;
-  assert.match(html, />01<\/p><h2/);
-  assert.match(html, />END<\/p><h2[^>]*><strong[^>]*>收尾<\/strong><\/h2>/);
-  assert.doesNotMatch(html, />09<\/p>|>02<\/p>/);
-  assert.equal((html.match(/>END<\/p>/g) || []).length, 1);
+  const html = convert(input, { theme: '晴蓝手记' });
+  const rendered = html.html;
+  assert.match(rendered, />01<\/p><h2/);
+  assert.match(rendered, />END<\/p><h2[^>]*><strong[^>]*>收尾<\/strong><\/h2>/);
+  assert.doesNotMatch(rendered, />09<\/p>|>02<\/p>/);
+  assert.equal((rendered.match(/>END<\/p>/g) || []).length, 1);
   assert.equal(fs.readFileSync(input, 'utf8'), source);
-  const numberColor = html.match(/<p[^>]*aria-hidden="true"[^>]*color:(#[0-9a-f]{6})/)[1];
-  const highlightColor = html.match(/<mark[^>]*background-color:(#[0-9a-f]{6})/)[1];
-  assert.equal(highlightColor, '#e8f7ff');
+  const numberColor = rendered.match(/<p[^>]*aria-hidden="true"[^>]*color:(#[0-9a-f]{6})/)[1];
+  const highlightBorder = rendered.match(/<mark[^>]*border-bottom:1\.5px dashed (#[0-9a-f]{6})/)[1];
+  assert.equal(highlightBorder, '#46b7ff');
   assert.equal(numberColor, '#8dd6ff');
-  assert.match(html, /<p[^>]*font-size:67.5px;line-height:78.75px[^>]*>01<\/p>/);
-  assert.match(html, /<p[^>]*font-size:56.25px;line-height:67.5px[^>]*>END<\/p>/);
+  assert.match(rendered, /<mark[^>]*background-color:transparent;/);
+  assert.match(rendered, /<p[^>]*font-size:67.5px;line-height:78.75px[^>]*>01<\/p>/);
+  assert.match(rendered, /<p[^>]*font-size:56.25px;line-height:67.5px[^>]*>END<\/p>/);
   for (const fontSize of [12, 18, 24]) {
     const resized = convert(input, { theme: '晴蓝手记', fontSize }).html;
     assert.match(resized, new RegExp(`<p[^>]*font-size:${fontSize * 3.75}px;line-height:${fontSize * 4.5}px[^>]*>END</p>`));
@@ -166,7 +169,7 @@ test('省略主题的API与CLI均使用晴蓝手记，保留其他主题显式�
   assert.deepEqual(convert(input), expected);
   assert.equal(expected.theme, '晴蓝手记');
   assert.match(expected.html, /color:#8dd6ff/);
-  assert.match(expected.html, /background-color:#e8f7ff/);
+  assert.match(expected.html, /border-bottom:1\.5px dashed #46b7ff/);
   assert.match(expected.html, />01<\/p>/);
   assert.match(expected.html, />END<\/p>/);
   const out = path.join(path.dirname(input), 'export');

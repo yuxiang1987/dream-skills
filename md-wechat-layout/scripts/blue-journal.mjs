@@ -23,7 +23,7 @@ export const blueJournal = {
     p: 'margin:0 10px 24px;text-align:left;text-indent:0;',
     liP: 'margin:0 0 8px;text-align:left;text-indent:0;',
     strong: 'font-weight:700;color:#1a1a1a;',
-    mark: 'background-color:#e8f7ff;color:#1a1a1a;padding:0;border-radius:0;',
+    mark: 'background-color:transparent;color:#1a1a1a;border-bottom:1.5px dashed #46b7ff;padding-bottom:2px;border-radius:0;',
     img: 'display:inline-block;vertical-align:middle;width:auto;height:auto;max-width:100%;margin:0 auto;',
     galleryImg: 'display:inline-block;vertical-align:middle;width:auto;height:auto;max-width:100%;margin:0 auto;',
     blockquote: `margin:24px 10px;padding:12px 16px;background-color:#f3faff;border-left:3px solid #8dd6ff;border-radius:0;color:#4c6072;`,
