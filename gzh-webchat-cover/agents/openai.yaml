@@ -1,5 +1,5 @@
 interface:
-  display_name: "路人甲式公众号封面"
-  short_description: "把中文公众号长标题转成清晰、有题材差异的横版封面"
-  brand_color: "#D4A72C"
-  default_prompt: "使用 $gzh-webchat-cover 根据我的文章标题和正文要点生成公众号横版封面。"
+  display_name: "梦哥 IP 漫画公众号封面"
+  short_description: "以梦哥头像为固定主角，按文章内容自由构思场景与文字的公众号横版封面"
+  brand_color: "#2A86E8"
+  default_prompt: "使用 $gzh-webchat-cover 以梦哥头像为固定主角，根据我的文章标题和正文要点生成公众号漫画风横版封面。"
