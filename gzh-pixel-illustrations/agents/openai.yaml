@@ -1,0 +1,5 @@
+interface:
+  display_name: "晴蓝复古像素窗口配图"
+  short_description: "生成 16:9 晴蓝复古像素窗口风格公众号正文配图，并在每张图标题栏左侧嵌入梦哥像素头像"
+  brand_color: "#358AEF"
+  default_prompt: "使用 $gzh-pixel-illustrations 根据文章内容生成 16:9 晴蓝复古像素窗口风格正文配图，并嵌入公众号像素头像元素。"

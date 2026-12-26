@@ -8,7 +8,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITORIAL_SKILLS = ("wechat-article-writing", "gzh-final-check", "gzh-svg-intro")
+EDITORIAL_SKILLS = ("wechat-article-writing", "gzh-final-check", "gzh-svg-intro", "gzh-pixel-illustrations")
 
 
 class EditorialResourcesTest(unittest.TestCase):
@@ -91,6 +91,17 @@ class EditorialResourcesTest(unittest.TestCase):
                 with self.subTest(file=rel_path, keyword=kw):
                     self.assertIn(kw, text)
 
+
+
+    def test_pixel_illustrations_assets_and_brand_gates(self):
+        folder = ROOT / "gzh-pixel-illustrations"
+        self.assertTrue((folder / "assets/mengge-avatar.png").is_file())
+        self.assertTrue((folder / "assets/style-reference-sample.jpg").is_file())
+        self.assertTrue((folder / "agents/openai.yaml").is_file())
+        skill_text = (folder / "SKILL.md").read_text(encoding="utf-8")
+        for kw in ("mengge-avatar.png", "style-reference-sample.jpg", "标题栏最左侧", "程序员梦哥"):
+            with self.subTest(keyword=kw):
+                self.assertIn(kw, skill_text)
 
 
 if __name__ == "__main__":
