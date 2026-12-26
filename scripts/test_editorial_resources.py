@@ -60,6 +60,37 @@ class EditorialResourcesTest(unittest.TestCase):
                 with self.subTest(file=rel_path, keyword=kw):
                     self.assertIn(kw, text)
 
+    def test_writing_and_review_structure_gates_present(self):
+        checks = {
+            "wechat-article-writing/SKILL.md": (
+                "受众目标",
+                "直击读者痛点",
+                "切入当下热点",
+                "层层递进",
+                "金句",
+            ),
+            "wechat-article-writing/tests/editorial-cases.md": (
+                "受众目标",
+                "层层递进",
+                "自然金句",
+            ),
+            "gzh-final-check/SKILL.md": (
+                "开头痛点或热点与受众目标",
+                "结构层层递进",
+                "观点与金句",
+            ),
+            "gzh-final-check/tests/review-cases.md": (
+                "受众目标",
+                "层层递进",
+                "自然金句",
+            ),
+        }
+        for rel_path, keywords in checks.items():
+            text = (ROOT / rel_path).read_text(encoding="utf-8")
+            for kw in keywords:
+                with self.subTest(file=rel_path, keyword=kw):
+                    self.assertIn(kw, text)
+
 
 
 if __name__ == "__main__":
