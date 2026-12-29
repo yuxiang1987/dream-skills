@@ -98,10 +98,52 @@ class EditorialResourcesTest(unittest.TestCase):
         self.assertTrue((folder / "assets/mengge-avatar.png").is_file())
         self.assertTrue((folder / "assets/style-reference-sample.jpg").is_file())
         self.assertTrue((folder / "agents/openai.yaml").is_file())
+        self.assertTrue((folder / "scripts/transparent_window.py").is_file())
         skill_text = (folder / "SKILL.md").read_text(encoding="utf-8")
-        for kw in ("mengge-avatar.png", "style-reference-sample.jpg", "标题栏最左侧", "程序员梦哥"):
+        for kw in (
+            "mengge-avatar.png",
+            "style-reference-sample.jpg",
+            "标题栏最左侧",
+            "无外围背景",
+            "细像素边框",
+            "不加任何署名或水印",
+            "scripts/transparent_window.py",
+        ):
             with self.subTest(keyword=kw):
                 self.assertIn(kw, skill_text)
+
+    def test_pixel_transparent_window_script(self):
+        import importlib.util
+        import tempfile
+        from PIL import Image, ImageDraw
+
+        script_path = ROOT / "gzh-pixel-illustrations/scripts/transparent_window.py"
+        spec = importlib.util.spec_from_file_location("transparent_window", script_path)
+        mod = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(mod)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "sample.png"
+            dst = Path(tmp) / "out.png"
+            # Build synthetic white backdrop (100x80) with closed blue border window (20..80, 15..65)
+            im = Image.new("RGB", (100, 80), (255, 255, 255))
+            draw = ImageDraw.Draw(im)
+            draw.rectangle([20, 15, 79, 64], fill=(255, 255, 255), outline=(53, 138, 239), width=2)
+            # Carve 2px stepped transparent corners on window exterior
+            for cx, cy in ((20, 15), (79, 15), (20, 64), (79, 64)):
+                im.putpixel((cx, cy), (255, 255, 255))
+            im.save(src)
+
+            size = mod.make_window_transparent(src, dst)
+            self.assertEqual(size, (60, 50))
+            out = Image.open(dst).convert("RGBA")
+            # Stepped exterior corner must be transparent
+            self.assertEqual(out.getpixel((0, 0))[3], 0)
+            # Border pixel must be opaque blue
+            self.assertEqual(out.getpixel((10, 0))[3], 255)
+            # Interior white pixel must remain 100% opaque white
+            self.assertEqual(out.getpixel((30, 25)), (255, 255, 255, 255))
 
 
 if __name__ == "__main__":
