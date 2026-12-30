@@ -16,9 +16,15 @@
 | 编程工具 / 多模型 Agent 实战 | 左文右图 或 居中上下 | 深蓝/炭黑科技渐变底 + 干净白字 | 悬浮产品 UI 卡片、模型下拉菜单、输入框与作品扇形卡片 | 简洁现代无衬线体 |
 | 纯视觉惊艳 AI 视频/生图作品秀 | 居中全幅（可无字） | 电影级全幅实景光影 | 高完成度单帧作品画面居中展示 | 无字或极简 1 行品牌大字 |
 
-## 封面文字规范（生图模型直出）
+## 封面文字规范（生图模型直出，字体不固定）
 
 - **字数**：1–2 行，总计 5–13 个汉字（英文产品名算 1–2 个短词），禁止长段落或小字密排。
+- **字体随题材多变（禁止锁死单一黑体）**：文字字形必须和画面情绪、底色介质融为一体，按需从以下字形中挑选或组合：
+  - **厚重正体粗黑体**：用于模型横评、行业判断、严肃实测（稳重、权威、高对比）；
+  - **动感微倾粗体 / 笔刷手写展示体**：用于「神级玩法」「大白话直出」「我让 AI 干了 X」等强钩子、高能量整活题材，可搭配轻微上扬倾斜、手绘强调下划线或局部放大数字；
+  - **黑底反白条 / 彩色标签块**：用于突出核心动作词或身份词（如 `拉进工作群`、`实测`），增强视觉节奏；
+  - **粗描边白字**：用于明亮户外、插画或复杂实景底，用厚重深色描边拉高可读性；
+  - **宽体科幻 / 极简现代无衬线体**：用于重磅新品发布 KV 或编程/Agent 产品界面展示。
 - **层级**：双色区分「主题背景词」与「唯一钩子词」（例如：白字 `AI 视频模型` + 明黄 `怎么选？`；黑字 `一个` + 蓝/紫高亮 `API Key` + 黑字 `调用三款模型`）。
 - **1:1 裁切意识**：在 900×383 画布中，居中 383×383 区域（横向约占中间 42%）是分享卡片和部分信息流缩略图的裁切范围。若需要强兼容 1:1 裁切，可采用居中版式或适当向中收紧文字与主体边距。
 
@@ -37,10 +43,10 @@ Background & Lighting:
 Visual Subject (Single Metaphor):
 {一个清晰、具体的单命题视觉主体描述，如：A glossy 3D metallic keyring holding one glowing sky-blue key and three colored tags labeled...}
 
-Integrated Chinese Cover Typography:
-Render crisp, typo-free Simplified Chinese headline text naturally integrated into the {left clean area / upper center}:
-Line 1: "{第1行文字}" ({颜色与字体风格})
-Line 2: "{第2行文字}" ({强调色与字体风格})
+Integrated Chinese Cover Typography (adapt font style to match scene mood — do NOT reuse one generic font):
+Render crisp, typo-free Simplified Chinese headline text naturally integrated into the {left clean area / upper center}. Choose the most fitting typography treatment for this topic (e.g., heavy upright bold sans / dynamic tilted brush-display lettering / bold italic with black highlight bar / white bold text with heavy dark outline / sleek futuristic wide sans):
+Line 1: "{第1行文字}" ({颜色与具体字形/装饰})
+Line 2: "{第2行文字}" ({强调色与具体字形/装饰})
 
 Strict Constraints:
 - Crisp, accurate Simplified Chinese characters with zero gibberish or malformed strokes.
