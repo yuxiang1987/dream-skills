@@ -8,7 +8,7 @@
 
 | 技能 | 用途 |
 | --- | --- |
-| [gzh-webchat-cover](gzh-webchat-cover/SKILL.md) | 按 5 档题材动态切换画风与单命题视觉隐喻，由生图模型直出大字，再用脚本统一盖上右上角晴蓝「梦哥」圆形印章并输出 900×383 封面与 1:1 预览 |
+| [gzh-webchat-cover](gzh-webchat-cover/SKILL.md) | 按 5 档题材动态切换画风与单命题视觉隐喻，由生图模型直出大字并经脚本裁切输出 900×383 封面与 1:1 预览 |
 | [gzh-svg-intro](gzh-svg-intro/SKILL.md) | 从正文提炼可见动作，先构思创意分镜，再按选中的故事定制 1246×220、8 秒循环的纯内嵌 SVG+SMIL 开头动画（零 text/image/script/defs），输出可一键复制粘贴到公众号后台的交互预览页，并可传给 md-wechat-layout 替换默认 GIF |
 | [md-wechat-layout](md-wechat-layout/SKILL.md) | 将 Markdown 文章排版成公众号富文本，默认晴蓝手记、15px正文，行内代码使用浅蓝虚齿邮票样式，普通英文使用细浅蓝虚线下划线；统一留白、不缩进、中文引号与中英数字间距，检查手机段落；先给三个文章专属片头创意，用户选定后制作动画并用 `--intro-svg` 排入全文，末尾附个人简介；简介明确分享实用 AI 工具，前置 Markdown 分隔线 |
 | [gzh-final-check](gzh-final-check/SKILL.md) | 公众号最终定稿检查，校对语言、四层 AI 味、实测与媒体引用，核对案例解释和阅读承诺、正文至少2500字；有材料时检查封面与预览，默认只检查；固定简介不计正文，支持新版 AI 工具表述 |

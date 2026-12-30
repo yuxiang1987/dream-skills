@@ -1,6 +1,6 @@
 interface:
   display_name: "梦哥公众号封面"
-  short_description: "按题材切换画风与单命题隐喻、生图直出大字并自动盖上右上角晴蓝「梦哥」圆形印章的 900×383 公众号封面"
+  short_description: "按 5 档题材切换画风与单命题视觉隐喻、生图直出大字并自动裁切输出 900×383 封面与 1:1 预览的公众号封面技能"
   default_prompt: "Use $gzh-webchat-cover 根据这篇文章的标题和核心内容，设计并生成 900×383 公众号封面与 1:1 预览图。"
 policy:
   allow_implicit_invocation: true

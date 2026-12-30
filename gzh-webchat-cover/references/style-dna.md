@@ -1,8 +1,8 @@
-# 封面风格 DNA（极轻品牌锚点 + 题材自适应）
+# 封面风格 DNA（题材自适应 + 单命题隐喻）
 
 ## 核心原则
 
-1. **品牌识别极轻且 100% 统一**：仅靠右上角脚本盖上的晴蓝「梦哥」圆形印章（加底部 3px 晴蓝细线）建立账号辨识度，不强行在每张图塞固定人物或统一底色，避免信息流审美疲劳。
+1. **画面纯净，题材驱动**：不强塞固定人物、角标或印章，按当期文章题材自由切换底色、介质与字体气质，避免信息流审美疲劳。
 2. **一图一命题**：每张封面只讲一个核心视觉隐喻，文字与主体之间有明确呼应，绝不堆砌杂乱元素。
 3. **高反差可读性**：文字区必须干净、低干扰，在手机订阅号列表缩略图尺寸下依然一眼看清。
 
@@ -20,16 +20,16 @@
 
 - **字数**：1–2 行，总计 5–13 个汉字（英文产品名算 1–2 个短词），禁止长段落或小字密排。
 - **层级**：双色区分「主题背景词」与「唯一钩子词」（例如：白字 `AI 视频模型` + 明黄 `怎么选？`；黑字 `一个` + 蓝/紫高亮 `API Key` + 黑字 `调用三款模型`）。
-- **1:1 裁切意识**：在 900×383 画布中，居中 383×383 区域（横向约占中间 42%）是分享卡片和部分信息流缩略图的裁切范围。采用左文右图时，核心大字尽量紧凑靠中左，避免贴死最左边缘导致 1:1 裁切时只剩半个字。
+- **1:1 裁切意识**：在 900×383 画布中，居中 383×383 区域（横向约占中间 42%）是分享卡片和部分信息流缩略图的裁切范围。若需要强兼容 1:1 裁切，可采用居中版式或适当向中收紧文字与主体边距。
 
 ## 生图提示词组装模板
 
 ```text
-Create a high-impact horizontal WeChat Official Account article cover (wide 2.35:1 composition, 16:9 canvas safe for center vertical crop).
+Create a high-impact horizontal WeChat Official Account article cover (wide 2.35:1 composition on a 16:9 canvas safe for center vertical crop).
 
 Layout & Composition:
 {Left text + right single visual subject / Full-bleed centered KV}.
-Keep the top-right corner (roughly 15% width x 28% height) clean and uncluttered with NO text, NO face, and NO key subject — leave breathing room for a circular brand stamp to be added in post-processing.
+Keep the layout clean, balanced, and uncluttered across the entire frame.
 
 Background & Lighting:
 {按 5 档题材填写底色与光线，例如：Deep charcoal-navy studio backdrop with subtle amber rim light / High-saturation flat vivid yellow (#FACC15) background / Clean warm ivory minimal studio backdrop}
@@ -45,6 +45,6 @@ Line 2: "{第2行文字}" ({强调色与字体风格})
 Strict Constraints:
 - Crisp, accurate Simplified Chinese characters with zero gibberish or malformed strokes.
 - High figure-ground contrast, instantly readable at mobile thumbnail size.
-- Do NOT draw any corner ribbon, circular stamp, logo badge, or watermark in the top-right corner.
+- Do NOT draw any corner ribbon, circular stamp, logo badge, or watermark anywhere on the image.
 - Keep the central square region visually complete and balanced.
 ```
