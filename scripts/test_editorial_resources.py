@@ -8,7 +8,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITORIAL_SKILLS = ("wechat-article-writing", "gzh-final-check", "gzh-svg-intro")
+EDITORIAL_SKILLS = ("wechat-article-writing", "gzh-final-check", "gzh-svg-intro", "gzh-webchat-cover")
 
 
 class EditorialResourcesTest(unittest.TestCase):
@@ -49,6 +49,8 @@ class EditorialResourcesTest(unittest.TestCase):
             "wechat-article-writing/SKILL.md": ("时效词", "撞车高峰"),
             "wechat-article-writing/references/title-design.md": ("时效词与悬念保质期", "利益锚点"),
             "wechat-article-writing/tests/editorial-cases.md": ("首发测试", "失真时效词"),
+            "gzh-webchat-cover/SKILL.md": ("脱离标题可识别", "1:1 居中缩略图不切字", "圆形印章", "stamp_cover.py"),
+            "gzh-webchat-cover/tests/cover-cases.md": ("脱离标题可识别", "stamp_cover.py"),
             "gzh-final-check/SKILL.md": ("发布与分发风险体检", "发前分发风险预警"),
             "gzh-final-check/tests/review-cases.md": ("发前分发风险预警", "深夜冷启动"),
         }
