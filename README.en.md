@@ -8,27 +8,11 @@ My personal collection of Codex skills. All custom skills live in a dedicated to
 
 | Skill | Purpose |
 | --- | --- |
-| [gzh-webchat-cover](gzh-webchat-cover/SKILL.md) | Turn long Chinese article titles into cinematic, product-tech, or editorial-diagram covers |
 | [gzh-svg-intro](gzh-svg-intro/SKILL.md) | Develop distinct storyboards from the article’s actions, then animate the selected story as bespoke 1246×220, 8-second looping inline SVG+SMIL article intro animations (zero text/image/script/defs) from an article's title and hands-on cases, with a one-click WeChat rich-text preview page and `--intro-svg` handoff to md-wechat-layout |
 | [md-wechat-layout](md-wechat-layout/SKILL.md) | Convert Markdown to WeChat rich text with Blue Journal defaults, stamp-style inline code and fine light-blue dashed underlines for English terms, 15px body text, consistent spacing, unindented paragraphs, Chinese corner quotes, CJK/Latin spacing, and mobile paragraph review; offer three article-specific intro storyboards, then animate the user's choice and embed it with `--intro-svg` when laying out the full article with the default author bio; bio explicitly mentions practical AI tools and starts after a Markdown thematic break |
 | [gzh-final-check](gzh-final-check/SKILL.md) | Review language, test claims, media integrity, case explanations, and reader promises; inspect covers and previews when supplied; verify at least 2,500 effective body characters; read-only by default; exclude the updated AI-tool bio from body counts |
 | [wechat-article-writing](wechat-article-writing/SKILL.md) | Plan and revise AI articles with sufficient evidence, traceable author judgments, natural Chinese sentences and paragraph progression, preserving genuine reactions and test or sponsorship limitations; choose title structures from concrete actions, outcomes, and changes; measure a minimum of 2,500 effective body characters before delivery; end with the approved Mengge bio |
 | [gzh-topic-planning](gzh-topic-planning/SKILL.md) | Research six traceable topic sources, compare up to three candidates against account history, and recommend a minimal hands-on trial without viral-score thresholds |
-
-## WeChat article covers
-
-`gzh-webchat-cover` extracts the subject, action, visible result, and emotion from a title, then compresses the article into one visual proposition. It selects a composition mode for creative work, product technology, feature comparisons, tutorials, industry analysis, or mechanism explainers.
-
-- Outputs a `900 × 383` landscape PNG by default.
-- Generates a text-free background first, then adds reliable Chinese typography with a helper script.
-- Includes 12 reference covers, title-to-cover mappings, and a distilled visual guide.
-- Keeps the visual claim within what the article actually demonstrates.
-
-Invoke it in Codex:
-
-```text
-$gzh-webchat-cover Create a WeChat article cover from my title and article summary
-```
 
 ## WeChat article layout
 
