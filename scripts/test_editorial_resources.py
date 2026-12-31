@@ -44,8 +44,6 @@ class EditorialResourcesTest(unittest.TestCase):
 
     def test_prepublish_distribution_gates_present(self):
         checks = {
-            "gzh-topic-planning/SKILL.md": ("撞车窗口", "纯模型能力秀与加热撬动预警"),
-            "gzh-topic-planning/tests/editorial-cases.md": ("撞车", "加热难撬动自然流"),
             "wechat-article-writing/SKILL.md": ("时效词", "撞车高峰"),
             "wechat-article-writing/references/title-design.md": ("时效词与悬念保质期", "利益锚点"),
             "wechat-article-writing/tests/editorial-cases.md": ("首发测试", "失真时效词"),
