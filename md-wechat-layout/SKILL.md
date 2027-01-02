@@ -1,6 +1,6 @@
 ---
 name: md-wechat-layout
-description: 先提供三个文章专属片头动画分镜，用户选定后将片头与 Obsidian 或普通 Markdown 全文排版为可复制到微信公众号草稿正文的富文本 HTML，默认使用晴蓝手记（大号章节编号、晴蓝下划虚线高亮），也支持雾蓝气泡、青绿山水与薄荷气泡。用于公众号排版、微信 HTML 导出，不负责改写文章或自动发布。
+description: 将 Obsidian 或普通 Markdown 全文排版为可复制到微信公众号草稿正文的富文本 HTML，默认使用晴蓝手记（大号章节编号、晴蓝下划虚线高亮）与品牌片头 GIF，也支持雾蓝气泡、青绿山水与薄荷气泡。用于公众号排版、微信 HTML 导出，不负责改写文章或自动发布。
 ---
 
 # 公众号排版
@@ -14,12 +14,6 @@ description: 先提供三个文章专属片头动画分镜，用户选定后将�
 - 品牌片头 GIF 说明：[references/brand-intro.md](references/brand-intro.md)
 - 上游渲染器来源与许可：[references/upstream.md](references/upstream.md)
 - 个人简介测试：[tests/author-bio.test.mjs](tests/author-bio.test.mjs)
-
-## 先选片头，再排全文
-
-1. 收到文章排版请求，先读标题和全文，按 `gzh-svg-intro` 流程给出 A、B、C 三个片头动画方案（每案两三句话写主角、触发动作、结尾与取自本文的细节，三案明显区分）。
-2. 首轮只呈现分镜，等待用户选定。用户定案后直接制作并检查 SVG，再用 `--intro-svg` 将它嵌入全文，交付可复制的完整排版预览，无需再确认。
-3. 同篇已有选定方案、指定片头文件，或明确选用品牌 GIF / 不要片头时，按该选择直接执行。
 
 ## 品牌 GIF 与片头参数
 
@@ -37,12 +31,12 @@ description: 先提供三个文章专属片头动画分镜，用户选定后将�
 
 ## 执行与交付
 
-1. 确定 Markdown 文件与片头方案，按 [references/layout-details.md](references/layout-details.md) 在文章旁生成临时排版副本（`.layout.md`），不修改源稿。
+1. 确定 Markdown 文件与主题，按 [references/layout-details.md](references/layout-details.md) 在文章旁生成临时排版副本（`.layout.md`），不修改源稿。
 2. 在技能目录检查 `node_modules`（缺少时执行 `npm ci`，需 Node.js 18+），然后从技能目录运行（使用绝对路径）：
 
    ```powershell
-   node scripts/render.mjs "D:/Obsidian/文章.md" --intro-svg "输出目录/intro.svg" --vault "D:/Obsidian" --out "输出目录"
-   node scripts/render.mjs "D:/Obsidian/文章.md" --theme "晴蓝手记" --intro-svg "输出目录/intro.svg" --vault "D:/Obsidian" --out "输出目录"
+   node scripts/render.mjs "D:/Obsidian/文章.md" --vault "D:/Obsidian" --out "输出目录"
+   node scripts/render.mjs "D:/Obsidian/文章.md" --theme "晴蓝手记" --vault "D:/Obsidian" --out "输出目录"
    ```
 
    常用参数：`--theme` 切换主题、`--code-max-height 320`（`0` 为不限高展开）、`--link-footnotes` 外链转参考资料、`--font-size 18` 调字号、`--avoid-orphans` 按需防孤字。

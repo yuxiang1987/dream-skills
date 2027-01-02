@@ -8,7 +8,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITORIAL_SKILLS = ("wechat-article-writing", "gzh-final-check", "gzh-svg-intro", "gzh-webchat-cover")
+EDITORIAL_SKILLS = ("wechat-article-writing", "gzh-final-check", "gzh-webchat-cover")
 
 
 class EditorialResourcesTest(unittest.TestCase):
