@@ -77,7 +77,8 @@ test('晴蓝手记保留内容和源文，编号分块，只有显式高亮使�
   assert.match(html, /<p[^>]*font-size:67.5px;line-height:78.75px[^>]*color:#8dd6ff[^>]*>01<\/p><h2/);
   assert.match(html, /<h2[^>]*>开始实操<\/h2><\/section>/);
   assert.match(html, />END<\/p><h2[^>]*>观察结果<\/h2>/);
-  assert.equal((html.match(/aria-hidden="true"/g) || []).length, 2);
+  assert.equal((html.match(/<p[^>]*aria-hidden="true"/g) || []).length, 2);
+  assert.match(html, /<h3[^>]*><span aria-hidden="true" style="display:inline-block;width:8px;height:8px;background-color:#46b7ff;border-radius:1px;margin:0 8px 2px 0;vertical-align:middle;overflow:hidden;font-size:0;line-height:0;">&nbsp;<\/span>局部细节<\/h3>/);
   assert.match(html, /<strong[^>]*color:#1a1a1a[^>]*>黑色粗体<\/strong>/);
   assert.match(html, /<mark[^>]*background-color:transparent;[^>]*border-bottom:1\.5px dashed #46b7ff;padding-bottom:2px;[^>]*font-size:inherit[^>]*>跨行也保留的晴蓝虚线重点<\/mark>/);
   assert.doesNotMatch(html, /#e8f7ff/);
@@ -96,10 +97,10 @@ test('别名一致、重复渲染重置编号、格式化标题与多级标题�
   for (const theme of ['blue-journal', '洛洛蓝', '晴蓝手记']) {
     assert.equal(convert(input, { theme }).html, expected);
   }
-  assert.equal((expected.match(/aria-hidden="true"/g) || []).length, 3);
+  assert.equal((expected.match(/<p[^>]*aria-hidden="true"/g) || []).length, 3);
   assert.match(expected, />02<\/p><h2[^>]*><code[^>]*background-color:#f0f7fa;border:none;border-radius:3px;[^>]*>第二节<\/code><\/h2>/);
   assert.match(expected, />END<\/p><h2[^>]*>最后一节<\/h2>/);
-  assert.match(expected, /<h3[^>]*>不编号<\/h3>/);
+  assert.match(expected, /<h3[^>]*><span aria-hidden="true" style="display:inline-block;width:8px;height:8px;background-color:#46b7ff;[^>]*>&nbsp;<\/span>不编号<\/h3>/);
   for (const fontSize of [12, 18, 24]) {
     const html = convert(input, { theme: '晴蓝手记', fontSize }).html;
     assert.match(html, new RegExp(`font-size:${fontSize * 4.5}px;line-height:${fontSize * 5.25}px`));
@@ -143,6 +144,11 @@ test('旧主题继续不自动编号，普通加粗不产生高亮', t => {
   for (const theme of ['雾蓝气泡', '薄荷气泡', '青山绿水']) {
     const html = convert(input, { theme }).html;
     assert.doesNotMatch(html, /aria-hidden="true"|>01<|#8dd6ff|#e8f7ff/);
+  }
+  const h3Input = article(t, '### 三级标题测试');
+  assert.match(convert(h3Input, { theme: '晴蓝手记' }).html, /<h3[^>]*><span aria-hidden="true" style="display:inline-block;width:8px;height:8px;background-color:#46b7ff;[^>]*>&nbsp;<\/span>三级标题测试<\/h3>/);
+  for (const theme of ['雾蓝气泡', '薄荷气泡', '青山绿水']) {
+    assert.doesNotMatch(convert(h3Input, { theme }).html, /width:8px;height:8px;background-color:#46b7ff/);
   }
   assert.doesNotMatch(convert(input, { theme: '晴蓝手记' }).html, /<mark/);
 });

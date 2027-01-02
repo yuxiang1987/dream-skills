@@ -19,6 +19,8 @@ export const blueJournal = {
     h2Index: `font-family:Arial,Helvetica,sans-serif;font-size:${size * 4.5}px;line-height:${size * 5.25}px;font-weight:700;font-style:italic;text-align:center;color:${BLUE};margin:32px 0 8px;letter-spacing:-2px;`,
     h2EndIndex: `font-family:Arial,Helvetica,sans-serif;font-size:${size * 3.75}px;line-height:${size * 4.5}px;font-weight:700;font-style:italic;text-align:center;color:${BLUE};margin:32px 0 8px;letter-spacing:-2px;`,
     h3: `font-size:${size * 1.125}px;line-height:${size * 1.875}px;font-weight:700;color:#333333;margin:28px 10px 16px;padding:0;border:none;`,
+    h3WrapOpen: `<span aria-hidden="true" style="display:inline-block;width:8px;height:8px;background-color:${primary};border-radius:1px;margin:0 8px 2px 0;vertical-align:middle;overflow:hidden;font-size:0;line-height:0;">&nbsp;</span>`,
+    h3WrapClose: '',
     h4: `font-size:${size}px;line-height:${size * 1.75}px;font-weight:700;color:#333333;margin:24px 10px 16px;`,
     p: 'margin:0 10px 24px;text-align:left;text-indent:0;',
     liP: 'margin:0 0 8px;text-align:left;text-indent:0;',
